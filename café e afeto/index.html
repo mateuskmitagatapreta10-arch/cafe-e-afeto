@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport essencial para garantir a escala correta em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café & Afeto | Cafeteria Artesanal e Espaço Cultural</title>
+  
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS E RESET (Mobile First)
+       ========================================================================== */
+    :root {
+      /* Unidades rem: 1rem equivale ao padrão de 16px do navegador */
+      --primary-color: #5c3a21;
+      --secondary-color: #c88a58;
+      --bg-light: #fdfaf6;
+      --text-dark: #2b2b2b;
+      --text-light: #ffffff;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* O uso de font-size em % na raiz respeita a acessibilidade do usuário */
+    html {
+      font-size: 100%; /* 16px por padrão */
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO E NAVEGAÇÃO (Flexbox)
+       ========================================================================== */
+    .header {
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Flexbox centralizando a logo e itens em coluna para telas menores */
+    .nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      gap: 1rem;
+    }
+
+    .nav-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem; /* 16px */
+      padding: 0.5rem 0.75rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: var(--secondary-color);
+    }
+
+    /* ==========================================================================
+       3. CONTEÚDO PRINCIPAL E DESTAQUES (CSS Grid)
+       ========================================================================== */
+    .main-content {
+      padding: 1.5rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-section {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-title {
+      font-size: 2rem; /* 32px */
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem; /* 18px */
+      color: #555;
+    }
+
+    .highlights-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem; /* 28px */
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* CSS Grid: 1 coluna por padrão no Mobile */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 1.25rem; /* 20px */
+      margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+      font-size: 0.9375rem; /* 15px */
+      color: #666;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .card-price {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Botão de ação com Flexbox para alinhamento interno */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--secondary-color);
+      color: var(--text-light);
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      min-height: 48px; /* Dimensão adequada para toque touch */
+    }
+
+    .btn-action:hover,
+    .btn-action:focus {
+      background-color: var(--primary-color);
+    }
+
+    /* ==========================================================================
+       4. SEÇÃO SECUNDÁRIA E FORMULÁRIO
+       ========================================================================== */
+    .cultural-aside {
+      background-color: #f3ece4;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 3rem;
+    }
+
+    .order-form-container {
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-label {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .form-input, .form-select {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      min-height: 48px;
+    }
+
+    /* ==========================================================================
+       5. RODAPÉ
+       ========================================================================== */
+    .footer {
+      background-color: var(--primary-color);
+      color: var(--text-light);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem;
+    }
+
+    /* ==========================================================================
+       6. MEDIA QUERIES (Breakpoints para Tablet e Desktop)
+       ========================================================================== */
+    /* Tablet e superiores */
+    @media (min-width: 600px) {
+      .nav {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Desktop */
+    @media (min-width: 992px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas para os 3 mais vendidos */
+      }
+
+      .main-content {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Estrutura Semântica: Cabeçalho com Navegação -->
+  <header class="header">
+    <nav class="nav" aria-label="Navegação Principal">
+      <div class="brand-logo">Café & Afeto</div>
+      <ul class="nav-list">
+        <li><a href="#destaques" class="nav-link">Destaques</a></li>
+        <li><a href="#espaco-cultural" class="nav-link">Espaço Cultural</a></li>
+        <li><a href="#retirada" class="nav-link">Fazer Pedido</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Estrutura Semântica: Conteúdo Principal -->
+  <main class="main-content">
+
+    <section class="hero-section">
+      <h1 class="hero-title">Sinta o Acolhimento em Cada Xícara</h1>
+      <p class="hero-subtitle">Cafés artesanais, grãos selecionados e cultura no centro da cidade.</p>
+    </section>
+
+    <!-- Seção de Destaques usando CSS Grid -->
+    <section id="destaques" class="highlights-section">
+      <h2 class="section-title">Destaques do Cardápio</h2>
+      
+      <div class="cards-grid">
+        
+        <!-- Artigo 1 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" 
+               alt="Xícara de Café Coado com grãos espalhados ao redor" 
+               class="card-img">
+          <div class="card-body">
+            <h3 class="card-title">Café Coado Especial</h3>
+            <p class="card-text">Grãos 100% Arábica de produtores locais com notas florais e acidez equilibrada.</p>
+            <p class="card-price">R$ 12,00</p>
+            <a href="#retirada" class="btn-action">Pedir para Retirada</a>
+          </div>
+        </article>
+
+        <!-- Artigo 2 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" 
+               alt="Copo de Cappuccino cremoso com arte de coração em espuma de leite" 
+               class="card-img">
+          <div class="card-body">
+            <h3 class="card-title">Cappuccino Cremoso</h3>
+            <p class="card-text">Espresso duplo, leite vaporizado e um toque refinado de canela e cacau em pó.</p>
+            <p class="card-price">R$ 15,50</p>
+            <a href="#retirada" class="btn-action">Pedir para Retirada</a>
+          </div>
+        </article>
+
+        <!-- Artigo 3 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" 
+               alt="Fatia de bolo artesanal servida em um prato com uma xícara ao fundo" 
+               class="card-img">
+          <div class="card-body">
+            <h3 class="card-title">Bolo do Dia com Café</h3>
+            <p class="card-text">Fatia generosa de bolo artesanal acompanhada de um café expresso duplo.</p>
+            <p class="card-price">R$ 22,00</p>
+            <a href="#retirada" class="btn-action">Pedir para Retirada</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Estrutura Semântica: Conteúdo Adicional / Apêndice -->
+    <aside id="espaco-cultural" class="cultural-aside">
+      <h2 class="section-title">Espaço Cultural</h2>
+      <p>Além de um bom café, a Café & Afeto é ponto de encontro. Acompanhe nossas exposições locais, clubes de leitura e apresentações acusticas aos finais de semana.</p>
+    </aside>
+
+    <!-- Formulário de Pedido para Retirada -->
+    <section id="retirada" class="order-form-container">
+      <h2 class="section-title">Pedido Rápido para Retirada</h2>
+      <form action="#" method="post">
+        
+        <div class="form-group">
+          <label for="nome" class="form-label">Seu Nome:</label>
+          <input type="text" id="nome" name="nome" class="form-input" required placeholder="Digite seu nome completo">
+        </div>
+
+        <div class="form-group">
+          <label for="item" class="form-label">Selecione o Item:</label>
+          <select id="item" name="item" class="form-select" required>
+            <option value="">Escolha uma opção...</option>
+            <option value="coado">Café Coado Especial</option>
+            <option value="cappuccino">Cappuccino Cremoso</option>
+            <option value="combo">Bolo do Dia com Café</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-action" style="width: 100%;">Confirmar e Retirar na Loja</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Estrutura Semântica: Rodapé -->
+  <footer class="footer">
+    <p>&copy; 2026 Café & Afeto - Cafeteria Artesanal. Todos os direitos reservados.</p>
+    <p>Centro Histórico, Cidade - SP</p>
+  </footer>
+
+</body>
+</html>
